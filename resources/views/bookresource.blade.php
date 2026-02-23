@@ -1,0 +1,86 @@
+@extends('layouts.app')
+
+@section('title', 'Book Resource')
+
+@section('content')
+<h1 class="text-3xl font-bold text-emerald-900 mb-6">Book a Resource</h1>
+
+<!-- Dashboard Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-gray-600">Total Resources</h2>
+        <p class="text-3xl font-bold text-blue-700">12</p>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-gray-600">Active Bookings</h2>
+        <p class="text-3xl font-bold text-green-600">5</p>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-gray-600">Pending Requests</h2>
+        <p class="text-3xl font-bold text-yellow-500">3</p>
+    </div>
+</div>
+
+<!-- Resource List -->
+<section class="bg-white rounded-xl shadow p-6 mb-8">
+    <h2 class="text-xl font-semibold mb-4">Available Resources</h2>
+    <table class="w-full border-collapse">
+        <thead>
+            <tr class="bg-gray-200 text-left">
+                <th class="p-3">Resource Name</th>
+                <th class="p-3">Type</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="border-b">
+                <td class="p-3">Computer Lab 1</td>
+                <td class="p-3">Laboratory</td>
+                <td class="p-3 text-green-600 font-medium">Available</td>
+                <td class="p-3">
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book</button>
+                </td>
+            </tr>
+            <tr class="border-b">
+                <td class="p-3">Projector A</td>
+                <td class="p-3">Equipment</td>
+                <td class="p-3 text-red-600 font-medium">Reserved</td>
+                <td class="p-3">
+                    <button disabled class="bg-gray-400 text-white px-4 py-2 rounded cursor-not-allowed">Unavailable</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- Booking Form -->
+<section class="bg-white rounded-xl shadow p-6">
+    <h2 class="text-xl font-semibold mb-4">New Booking</h2>
+    <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <label class="block text-gray-600 mb-1">Resource</label>
+            <select class="w-full border rounded p-2">
+                <option>Computer Lab 1</option>
+                <option>Computer Lab 2</option>
+                <option>Projector A</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-gray-600 mb-1">Date</label>
+            <input type="date" class="w-full border rounded p-2" />
+        </div>
+        <div>
+            <label class="block text-gray-600 mb-1">Start Time</label>
+            <input type="time" class="w-full border rounded p-2" />
+        </div>
+        <div>
+            <label class="block text-gray-600 mb-1">End Time</label>
+            <input type="time" class="w-full border rounded p-2" />
+        </div>
+        <div class="md:col-span-2">
+            <button class="w-full bg-green-600 text-white py-3 rounded hover:bg-green-700">Submit Booking</button>
+        </div>
+    </form>
+</section>
+@endsection
